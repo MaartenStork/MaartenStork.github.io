@@ -52,22 +52,20 @@ window.PORTFOLIO = {
       html: `
         <p class="kicker">Publications</p>
         <ul class="list">
-          <li>
+          <li data-media="media/nanoparticle-cube.webp">
             <div class="row"><span class="t">Designing Intelligent Nanoparticles: A Physics-Informed Evolutionary Framework for Controlled Cellular Uptake</span><span class="m">in prep.</span></div>
             <p>Stork &amp; Ilie. Oral presentation at NWO Biophysics 2026.</p>
-            <figure class="holo-media float"><img src="media/nanoparticles.webp" alt="Evolved nanoparticle designs MP60, MP48, MPC52 and MPCUBE" loading="lazy"></figure>
           </li>
-          <li>
+          <li data-media="media/gecco-robot.webp">
             <a href="https://doi.org/10.1145/3712255.3726713" target="_blank" rel="noopener"><span class="t">Size Matters; Variable-Length Bones in Evolvable Modular Robots</span><span class="m">GECCO '25</span></a>
             <p>Stork, de Regt, Nguyen &amp; Eiben. Genetic and Evolutionary
             Computation Conference Companion, M&aacute;laga. ACM.
             Presented in person.</p>
-            <figure class="holo-media float robot"><img src="media/gecco-robot.webp" alt="An evolved modular robot with variable-length bones" loading="lazy"></figure>
           </li>
         </ul>
         <p class="kicker">Current research</p>
         <ul class="list">
-          <li>
+          <li data-logo="tudelft">
             <div class="row"><span class="t">Foundation models for PDEs</span><span class="m">PhD / TU Delft</span></div>
             <p>Building on physics-informed neural networks, neural operators
             and transformer-based PDE models.</p>

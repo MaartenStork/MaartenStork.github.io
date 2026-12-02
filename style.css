@@ -282,43 +282,11 @@ body:not(.show-labels) .label { pointer-events: none; }
   95% { opacity: 0.94; }
 }
 @keyframes holo-band { from { background-position: 0 0, 0 -80%; } to { background-position: 0 0, 0 280%; } }
-/* publication visuals: hologram screens */
-.holo-media { margin: 0.9em 0 0.3em 2ch; perspective: 700px; max-width: calc(100% - 2ch); }
-.holo-media .hm {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  transform-origin: 50% 100%;
-  animation: media-float 8s ease-in-out infinite, holo-flicker 7.3s steps(1) infinite;
-}
-.holo-media img { display: block; max-width: 100%; height: auto; }
-.holo-media.screen img {
-  width: 370px;
-  filter: brightness(0.8) contrast(1.08) saturate(1.1);
-  box-shadow: 0 0 0 1px rgba(140, 220, 255, 0.4), 0 0 22px rgba(110, 210, 255, 0.28);
-}
-.holo-media.robot .hm { animation: robot-turn 9s ease-in-out infinite, holo-flicker 7.3s steps(1) infinite; }
-@keyframes robot-turn {
-  0%, 100% { transform: rotateX(8deg) rotateY(-22deg) translateY(0); }
-  50% { transform: rotateX(4deg) rotateY(16deg) translateY(-5px); }
-}
-.holo-media.float img { width: 480px; filter: brightness(1.05) drop-shadow(0 0 1px rgba(210, 245, 255, 0.7)) drop-shadow(0 0 7px rgba(110, 210, 255, 0.45)); }
-.holo-media.float.robot img { width: 160px; }
-.hm-scan {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(0deg, rgba(5, 6, 12, 0.32) 0 1px, transparent 1px 3px),
-    linear-gradient(to bottom, transparent, rgba(170, 235, 255, 0.12), transparent) 0 0 / 100% 30% no-repeat;
-  animation: holo-band 4.5s linear infinite;
-}
-.holo-media.screen .hm-scan { background-color: rgba(60, 150, 255, 0.07); }
-@keyframes media-float {
-  0%, 100% { transform: rotateX(6deg) rotateY(-9deg) translateY(0); }
-  50% { transform: rotateX(3deg) rotateY(-3deg) translateY(-4px); }
-}
-@media (prefers-reduced-motion: reduce) { .holo-img, .hs, .holo-media .hm, .holo-media.robot .hm, .hm-scan { animation: none; } }
+/* image holograms (<li data-media>): same treatment, a little larger, photo-friendly glow */
+.holo.media { height: 86px; }
+.holo.media .holo-img { left: 4px; width: 84px; height: 84px; }
+.holo.media .hl:not(.r):not(.c) { filter: brightness(1.05) drop-shadow(0 0 1px rgba(210, 245, 255, 0.7)) drop-shadow(0 0 6px rgba(110, 210, 255, 0.45)); }
+@media (prefers-reduced-motion: reduce) { .holo-img, .hs { animation: none; } }
 .entry-body { min-width: 0; }
 .panel-body .links li { display: flex; }
 .panel-body .links .m { order: 0; }

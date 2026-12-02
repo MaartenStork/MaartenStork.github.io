@@ -1982,16 +1982,18 @@ void main(){
     $('#panel-bot').textContent = '+' + '-'.repeat(W - 2) + '+';
     panel.querySelectorAll('.abox-side').forEach((e) => { e.textContent = '|'.repeat(400); });
   }
-  // logo holograms next to entries (<li data-logo="uva">): the real logo, floating
+  // holograms next to entries: a logo (<li data-logo="uva">) or an image file
+  // (<li data-media="media/x.webp">, animated webp works too), floating
   function addLogos(root) {
-    root.querySelectorAll('li[data-logo]').forEach((li, k) => {
+    root.querySelectorAll('li[data-logo], li[data-media]').forEach((li, k) => {
       const name = li.getAttribute('data-logo');
-      const src = name && window.LOGOS && window.LOGOS[name];
+      const media = li.getAttribute('data-media');
+      const src = media ? new URL(media, document.baseURI).href : name && window.LOGOS && window.LOGOS[name];
       const body = document.createElement('div');
       body.className = 'entry-body';
       while (li.firstChild) body.appendChild(li.firstChild);
       const holo = document.createElement('div');
-      holo.className = 'holo' + (src ? '' : ' empty');
+      holo.className = 'holo' + (media ? ' media' : '') + (src ? '' : ' empty');
       holo.setAttribute('aria-hidden', 'true');
       if (src) {
         holo.style.setProperty('--img', `url("${src}")`);
@@ -2010,16 +2012,6 @@ void main(){
     drawPanelFrame(i);
     panelBody.innerHTML = p.html;
     addLogos(panelBody);
-    // publication visuals: wrap so the image and its scanlines float together
-    panelBody.querySelectorAll('figure.holo-media').forEach((fig, k) => {
-      const img = fig.querySelector('img');
-      if (!img) return;
-      const wrap = document.createElement('div');
-      wrap.className = 'hm';
-      wrap.style.animationDelay = (-2.3 * k) + 's';
-      img.replaceWith(wrap);
-      wrap.append(img, Object.assign(document.createElement('i'), { className: 'hm-scan' }));
-    });
     // dot leaders between a title and its meta:  Project .......... 2025
     panelBody.querySelectorAll('.list .row, .list a, .links li').forEach((r) => {
       const m = r.querySelector('.m');
